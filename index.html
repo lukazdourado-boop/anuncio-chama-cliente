@@ -162,18 +162,102 @@ body.hasck .wz{bottom:150px}
 .rv.in{opacity:1;transform:none}
 @media (min-width:700px){.prints{max-width:760px;grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr 1fr}.blocks{grid-template-columns:1fr 1fr}.about{flex-direction:row;align-items:flex-start}.about img{flex:none}}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-</style></head><body class="">
+</style></head><body class="premium">
+
+<style>
+:root{--o:#FF7A1A;--o2:#e56300;--gold:#F6C453;--green:#12C43A;--navy:#06102A;--navy2:#0B1B45;--blue:#2F7BFF}
+body.premium h2{font-size:clamp(25px,6vw,38px)}
+body.premium h2:after{content:"";display:block;width:74px;height:4px;border-radius:9px;margin:14px auto 0;background:linear-gradient(90deg,var(--gold),var(--o))}
+body.premium section{position:relative}
+body.premium .dark{background:radial-gradient(900px 420px at 50% -10%,#163271 0,transparent 70%),var(--navy)}
+body.premium .dark2{background:var(--navy2)}
+body.premium .light{background:linear-gradient(180deg,#fff,#F3F6FD)}
+body.premium .dark .card,body.premium details{background:linear-gradient(160deg,#12265a,#0b1838);border-color:#27407d}
+body.premium .dark .card{box-shadow:0 10px 30px #0005;border-top:3px solid var(--gold)}
+body.premium .light .blk{background:#fff;box-shadow:0 10px 30px #0b1b4514;border-left:4px solid var(--o)}
+body.premium .how div{background:#fff;box-shadow:0 8px 24px #0b1b4514}
+body.premium .btn:not(.black):not(.ghost){background:linear-gradient(180deg,#1FDB4A,#0A9E2C);box-shadow:0 12px 34px #12c43a66,inset 0 1px 0 #fff6}
+body.premium .tag{background:linear-gradient(90deg,#FFE39A,var(--gold));border:0;color:#2a1c00}
+body.premium .video{border-color:var(--gold);box-shadow:0 24px 60px #000a,0 0 0 6px #f6c45322}
+body.premium h1 .o,body.premium .dark h2 .o{color:var(--gold)}
+body.premium .num{background:linear-gradient(150deg,var(--gold),var(--o));color:#1d1200}
+body.premium .about img{border-color:var(--gold);box-shadow:0 18px 40px #0b1b4540}
+body.premium footer{background:#040a1c}
+body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
+.lead{text-align:center;max-width:560px;margin:-6px auto 28px}
+/* faixa de destaques */
+.strip{background:linear-gradient(90deg,#FFE39A,var(--gold),#FFB938);color:#1d1400;padding:16px 0!important}
+.strip div.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip span{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;line-height:1.25}
+.strip .ic{width:22px;height:22px;flex:none}
+/* caminho do cliente */
+.flow{display:grid;gap:30px;margin-top:30px}
+.fl{position:relative;background:#fff;border-radius:18px;padding:20px 14px;text-align:center;box-shadow:0 10px 30px #0b1b4517;border-top:4px solid var(--c)}
+.fl i{display:flex;width:58px;height:58px;margin:0 auto 10px;border-radius:16px;align-items:center;justify-content:center;background:var(--c);color:#fff}
+.fl .ic{width:30px;height:30px}
+.fl b{display:block;font-family:Montserrat,sans-serif;text-transform:uppercase;font-size:14px}
+.fl small{display:block;font-size:14px;color:#555;line-height:1.4;margin-top:4px}
+.fl:not(:last-child):after{content:"↓";position:absolute;left:0;right:0;bottom:-30px;font-size:22px;font-weight:700;color:var(--o)}
+/* antes x depois */
+.vs{display:grid;gap:16px;margin-top:30px;text-align:left}
+.vs>div{border-radius:18px;padding:20px;background:#fff;box-shadow:0 10px 30px #0b1b4514;border-top:5px solid #E5484D}
+.vs>div+div{border-top-color:var(--green)}
+.vs h3{margin-bottom:8px;color:var(--navy)}
+.vs ul{list-style:none}.vs li{padding:8px 0 8px 30px;position:relative;font-size:15px;color:#333;border-bottom:1px solid #eef0f6}
+.vs li:before{content:"✕";position:absolute;left:4px;color:#E5484D;font-weight:800}
+.vs>div+div li:before{content:"✓";color:#0A9E2C}
+/* bônus */
+.bonus{display:grid;gap:26px;margin-top:10px}
+.bn{display:grid;background:#fff;color:#1a1a1a;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px #0007;border:2px solid var(--c)}
+.bn .art{background:radial-gradient(circle at 50% 35%,#fff3,transparent 65%),var(--c);display:flex;align-items:center;justify-content:center;padding:18px}
+.bn .art svg{width:100%;max-width:300px;height:auto}
+.bn .tx{padding:22px 20px 24px}
+.bn .k{display:inline-block;background:var(--navy);color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.12em;border-radius:99px;padding:5px 14px;margin-bottom:12px}
+.bn h3{font-size:clamp(18px,4.8vw,22px);color:var(--navy);margin-bottom:8px}
+.light .bn p,.dark .bn p{color:#444}
+.bn .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.bn .mini span{background:#F1F4FB;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.25;color:var(--navy)}
+.bn .mini .ic{display:block;width:24px;height:24px;margin:0 auto 6px;color:var(--c)}
+/* alunos */
+.alunos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:24px}
+.alunos img{width:100%;border-radius:14px;border:3px solid var(--o);box-shadow:0 10px 30px #0b1b4522}
+.conta{background:var(--navy);color:#fff;border-radius:24px;padding:28px 20px;text-align:center;border:2px solid var(--gold);box-shadow:0 20px 50px #0b1b4540}
+.light .conta p{color:#d9e0f5}
+.conta .stars{color:var(--gold);font-size:30px;letter-spacing:6px}
+.conta h3{font-size:20px;margin:8px 0 10px}
+body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
+/* ofertas */
+.offers{display:grid;gap:34px;max-width:520px;margin:0 auto}
+.of{text-align:center}
+.of .lbl{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;border-radius:99px;padding:9px 22px;margin-bottom:14px;background:#fff;color:var(--navy)}
+.of.best .lbl{background:linear-gradient(90deg,#FFE39A,var(--gold));color:#2a1c00}
+.of .art{display:block;border-radius:20px;overflow:hidden;border:3px solid #ffffff44;box-shadow:0 24px 60px #000a}
+.of.best .art{border-color:var(--gold);box-shadow:0 0 0 7px #f6c45333,0 24px 60px #000a}
+.of img{width:100%;height:auto}
+.of .btn{margin-top:20px}
+.dark .warn{color:#b9c3da!important}
+@media(min-width:700px){
+.strip div.wrap{grid-template-columns:repeat(4,1fr)}
+.flow{grid-template-columns:repeat(4,1fr);gap:28px}
+.fl:not(:last-child):after{content:"→";left:auto;right:-24px;bottom:40%}
+.vs{grid-template-columns:1fr 1fr}
+.bn{grid-template-columns:42% 1fr;align-items:stretch}
+.bn:nth-child(even) .art{order:2}
+.offers{grid-template-columns:1fr 1fr;max-width:940px;align-items:start}
+}
+</style>
 
 <section class="dark" style="padding:46px 0 56px"><div class="wrap center">
 <span class="tag">Curso online para prestadores de serviço</span>
 <h1>Aprenda a criar o anúncio que <span class="o">chama cliente</span></h1>
 <p style="margin-top:16px;font-weight:600">Assista o vídeo abaixo (6 minutos)</p>
 <div class="video" id="hv"  role="button" tabindex="0" aria-label="Assistir ao vídeo"><div class="ph"><div class="pb"><svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></div><span>Toque para assistir (6 minutos)</span></div></div>
-<a id="hbtn" class="btn " href="https://pay.monetizze.com.br/KFC479073" data-checkout>QUERO MEU ACESSO AGORA</a><p class="cursotag">Curso <b>online</b></p>
+<a id="hbtn" class="btn " href="#oferta" >QUERO MEU ACESSO AGORA</a><p class="cursotag">Curso <b>online</b></p>
 <p class="sub">Acesso imediato · Garantia de 7 dias</p>
 <p class="aviso"><b>Atenção:</b> esta página vende um <b>curso em vídeo</b>. Nós <b>não fazemos serviços</b> nem orçamentos de obra.</p>
 </div></section>
 
+<section class="strip"><div class="wrap wide"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Videoaulas passo a passo</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Assista pelo celular</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Acesso imediato</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Garantia de 7 dias</span></div></section>
 <section class="light"><div class="wrap center rv">
 <h2>O que é <span class="o">tráfego pago</span>?</h2>
 <p>É pagar um valor por dia para o Instagram e o Facebook mostrarem o seu serviço para pessoas da sua região.</p>
@@ -186,6 +270,7 @@ body.hasck .wz{bottom:150px}
 <div><span class="n">2</span><span><b>Recebe o acesso no seu e-mail</b>, na hora.</span></div>
 <div><span class="n">3</span><span><b>Assiste às aulas no celular</b>, quando quiser, e segue o passo a passo.</span></div>
 </div>
+<p class="how2">O caminho do cliente, desenhado</p><div class="flow"><div class="fl rv" style="--c:#2F7BFF"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></i><b>1. Você anuncia</b><small>Seu serviço aparece no Instagram e no Facebook</small></div><div class="fl rv" style="--c:#C13584"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><b>2. A pessoa vê</b><small>Gente da região que você escolheu</small></div><div class="fl rv" style="--c:#12A84A"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></i><b>3. Chama no Whats</b><small>Quem se interessa manda mensagem</small></div><div class="fl rv" style="--c:#FF7A1A"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><b>4. Você orça</b><small>Apresenta o preço e negocia o serviço</small></div></div>
 </div></section>
 
 <section class="dark"><div class="wrap wide">
@@ -201,7 +286,7 @@ body.hasck .wz{bottom:150px}
 <p>Muita gente que trabalha com serviço depende só de indicação. Quando a indicação demora, vêm as semanas paradas e a agenda vazia.</p>
 <p>Alguns já tentaram impulsionar uma publicação, gastaram um dinheiro e não viram pedido nenhum. Aí fica a ideia de que anúncio é coisa difícil, de agência ou muito cara.</p>
 <p>Não precisa ser assim. Existe um caminho simples, com um único método, para você aprender a criar o seu próprio anúncio e receber pedidos de orçamento no WhatsApp.</p>
-<p><b>É isso que o <span class="o">Anúncio Que Chama Cliente</span> te ensina.</b></p>
+<p><b>É isso que o <span class="o">Anúncio Que Chama Cliente</span> te ensina.</b></p><div class="vs rv"><div><h3>Sem um método</h3><ul><li>Espera a indicação aparecer</li><li>Impulsiona no escuro</li><li>Não sabe para quem o anúncio aparece</li><li>Gasta sem saber o que olhar</li></ul></div><div><h3>Com o passo a passo</h3><ul><li>Você mesmo cria o anúncio</li><li>Escolhe a região e o valor por dia</li><li>Leva a pessoa direto para o WhatsApp</li><li>Sabe o que acompanhar e ajustar</li></ul></div></div>
 <a  class="btn " href="#oferta" >QUERO MEU ACESSO AGORA</a>
 </div></section>
 
@@ -227,6 +312,7 @@ body.hasck .wz{bottom:150px}
 <p class="quote">Um único método, do jeito mais simples possível. Sem enrolação e sem 10 estratégias diferentes para te confundir.</p>
 </div></section>
 
+<section class="dark" id="bonus"><div class="wrap wide"><div class="center"><span class="tag">Além do curso</span></div><h2>+ 5 <span class="o">super bônus</span></h2><p class="lead">Cada um resolve uma parte do caminho: atrair, orçar, encontrar serviço, atender e ganhar tempo.</p><div class="bonus"><article class="bn rv" style="--c:#FF7A1A"><div class="art"><svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle"><rect x="92" y="22" width="130" height="182" rx="8" fill="#00000040" /><rect x="80" y="12" width="130" height="182" rx="8" fill="#06102A" /><rect x="80" y="12" width="14" height="182" rx="4" fill="#F6C453" /><text x="152" y="52" font-size="19" fill="#fff">ATRAIA</text><text x="152" y="77" font-size="19" fill="#fff">MAIS</text><text x="152" y="102" font-size="17" fill="#F6C453">CLIENTES</text><rect x="108" y="118" width="88" height="30" rx="15" fill="#12C43A" /><text x="152" y="138" font-size="16" fill="#fff">R$ 0</text><text x="152" y="172" font-size="9" fill="#fff">SEM INVESTIR NADA</text><circle cx="236" cy="156" r="28" fill="#fff"/><text x="236" y="167" font-size="32" fill="#FF7A1A">★</text></svg></div><div class="tx"><span class="k">BÔNUS 1</span><h3>Livro Atraia Mais Clientes sem Investir Nada</h3><p>Ideias para divulgar seu serviço sem pagar anúncio. Bom para começar mesmo com o caixa apertado.</p><div class="mini"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Leia no celular</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Atraia pessoas</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Sem investir</span></div></div></article><article class="bn rv" style="--c:#2F7BFF"><div class="art"><svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle"><rect x="72" y="18" width="150" height="196" rx="8" fill="#00000035" /><rect x="62" y="8" width="150" height="196" rx="8" fill="#fff" /><rect x="62" y="8" width="150" height="38" rx="8" fill="#06102A" /><text x="137" y="33" font-size="15" fill="#F6C453">ORÇAMENTO</text><rect x="76" y="62" width="76" height="8" rx="4" fill="#cfd6e8" /><rect x="166" y="62" width="32" height="8" rx="4" fill="#9aa7c7" /><rect x="76" y="84" width="76" height="8" rx="4" fill="#cfd6e8" /><rect x="166" y="84" width="32" height="8" rx="4" fill="#9aa7c7" /><rect x="76" y="106" width="76" height="8" rx="4" fill="#cfd6e8" /><rect x="166" y="106" width="32" height="8" rx="4" fill="#9aa7c7" /><rect x="76" y="128" width="76" height="8" rx="4" fill="#cfd6e8" /><rect x="166" y="128" width="32" height="8" rx="4" fill="#9aa7c7" /><rect x="76" y="150" width="122" height="32" rx="8" fill="#12C43A" /><text x="137" y="171" font-size="14" fill="#fff">TOTAL  R$ ✓</text><circle cx="224" cy="164" r="32" fill="#F6C453"/><text x="224" y="176" font-size="34" fill="#06102A">✓</text></svg></div><div class="tx"><span class="k">BÔNUS 2</span><h3>Orçamento Profissional</h3><p>Apresente seu preço de forma clara e organizada, para passar confiança na hora de fechar.</p><div class="mini"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Liste o serviço</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Mostre o valor</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Envie no Whats</span></div></div></article><article class="bn rv" style="--c:#7A3FF2"><div class="art"><svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle"><rect x="30" y="20" width="240" height="180" rx="16" fill="#fff" /><path d="M30 80H270M30 140H270M100 20V200M190 20V200" stroke="#dbe2f2" stroke-width="8"/><path d="M75 112c-14-17-20-25-20-34a20 20 0 0 1 40 0c0 9-6 17-20 34z" fill="#FF7A1A"/><text x="75" y="83" font-size="17" fill="#fff">$</text><path d="M222 96c-14-17-20-25-20-34a20 20 0 0 1 40 0c0 9-6 17-20 34z" fill="#12C43A"/><text x="222" y="67" font-size="17" fill="#fff">$</text><path d="M182 178c-14-17-20-25-20-34a20 20 0 0 1 40 0c0 9-6 17-20 34z" fill="#2F7BFF"/><text x="182" y="149" font-size="17" fill="#fff">$</text><circle cx="128" cy="130" r="36" fill="#ffffffaa" stroke="#06102A" stroke-width="9"/><path d="M154 157l28 28" stroke="#06102A" stroke-width="13" stroke-linecap="round"/></svg></div><div class="tx"><span class="k">BÔNUS 3</span><h3>Como Encontrar Serviços Pequenos e Lucrativos</h3><p>Aqueles trabalhos rápidos que ajudam a preencher os dias parados da agenda.</p><div class="mini"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>Onde procurar</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Feitos rápido</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>O que compensa</span></div></div></article><article class="bn rv" style="--c:#128C7E"><div class="art"><svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle"><rect x="86" y="6" width="128" height="208" rx="22" fill="#06102A" /><rect x="94" y="24" width="112" height="172" rx="6" fill="#ECE5DD" /><rect x="94" y="24" width="112" height="28" rx="6" fill="#128C7E" /><text x="150" y="43" font-size="12" fill="#fff">WhatsApp</text><rect x="100" y="62" width="76" height="28" rx="8" fill="#fff" /><text x="138" y="80" font-size="10" fill="#06102A">Quanto fica?</text><rect x="120" y="98" width="80" height="40" rx="8" fill="#DCF8C6" /><text x="160" y="114" font-size="10" fill="#06102A">Olá! Me diga</text><text x="160" y="128" font-size="10" fill="#06102A">o seu bairro 👍</text><rect x="100" y="146" width="92" height="42" rx="8" fill="#fff" /><rect x="106" y="152" width="80" height="30" rx="5" fill="#06102A" /><text x="146" y="172" font-size="9" fill="#fff">▶ Vídeo da obra</text><circle cx="58" cy="70" r="28" fill="#fff"/><text x="58" y="81" font-size="30" fill="#FF7A1A">⚡</text><circle cx="244" cy="150" r="30" fill="#F6C453"/><text x="246" y="161" font-size="28" fill="#06102A">▶</text></svg></div><div class="tx"><span class="k">BÔNUS 4</span><h3>Como Automatizar o Atendimento de Clientes no WhatsApp + Vídeos de Obras Prontos que Viralizam</h3><p>Responda mais rápido, mesmo quando estiver na obra, e tenha vídeos prontos para divulgar.</p><div class="mini"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Respostas automáticas</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Vídeos prontos</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Publique</span></div></div></article><article class="bn rv" style="--c:#D9327A"><div class="art"><svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" font-weight="800" text-anchor="middle"><path d="M150 46V22" stroke="#fff" stroke-width="7"/><circle cx="150" cy="18" r="11" fill="#F6C453"/><rect x="84" y="44" width="132" height="104" rx="38" fill="#fff" /><rect x="100" y="68" width="100" height="54" rx="24" fill="#06102A" /><circle cx="128" cy="92" r="10" fill="#38E1FF"/><circle cx="172" cy="92" r="10" fill="#38E1FF"/><path d="M132 108q18 10 36 0" stroke="#38E1FF" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="108" y="154" width="84" height="52" rx="18" fill="#fff" /><text x="150" y="189" font-size="25" fill="#FF7A1A">IA</text><rect x="14" y="58" width="58" height="34" rx="10" fill="#F6C453" /><text x="43" y="80" font-size="12" fill="#06102A">Texto</text><rect x="228" y="58" width="60" height="34" rx="10" fill="#12C43A" /><text x="258" y="80" font-size="12" fill="#fff">Imagem</text><rect x="14" y="134" width="62" height="34" rx="10" fill="#2F7BFF" /><text x="45" y="156" font-size="12" fill="#fff">Anúncio</text><rect x="226" y="134" width="62" height="34" rx="10" fill="#FF7A1A" /><text x="257" y="156" font-size="11" fill="#fff">Resposta</text></svg></div><div class="tx"><span class="k">BÔNUS 5</span><h3>Fazendo a IA Fazer Tudo Para Você</h3><p>Use a Inteligência Artificial como ajudante nas tarefas de divulgação, pedindo em palavras simples.</p><div class="mini"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Você pede</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>A IA cria</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Você usa</span></div></div></article></div><p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a></div></section>
 <section class="light"><div class="wrap">
 <h2>Quem <span class="o">sou eu</span></h2>
 <div class="about rv">
@@ -240,27 +326,9 @@ body.hasck .wz{bottom:150px}
 <a  class="btn " href="#oferta" >QUERO MEU ACESSO AGORA</a>
 </div></section>
 
-<section class="dark" id="oferta"><div class="wrap">
-<h2>Sua <span class="o">oferta</span></h2>
-<div class="offer rv">
-<h3>Anúncio Que Chama Cliente</h3>
-<ul>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mini curso em vídeo com o passo a passo em 5 etapas</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Do zero até o primeiro anúncio rodando</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Aulas curtas, gravadas pelo celular</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Acesso vitalício à área do aluno</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Acesso imediato, com os dados enviados por e-mail</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Suporte por e-mail e WhatsApp</span></li>
-<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Garantia de 7 dias</span></li>
-</ul>
+<section class="light"><div class="wrap wide"><h2>Já comprou o curso <span class="o">e aplicou?</span></h2><div class="conta rv"><div class="stars">★★★★★</div><h3>Conte o que aconteceu</h3><p>Sua experiência ajuda outro profissional a decidir. Pode ser simples, do seu jeito.</p><div class="how"><div><span class="n">1</span><span>O que você aplicou do curso</span></div><div><span class="n">2</span><span>O que mudou (mensagens, orçamentos, serviços)</span></div><div><span class="n">3</span><span>Se quiser, mande um print</span></div></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5561998315895?text=Ol%C3%A1%21%20Fiz%20o%20curso%2C%20apliquei%20e%20quero%20contar%20como%20foi%3A%20">ENVIAR MEU DEPOIMENTO</a><p class="sub">Só publicamos com a sua autorização.</p></div></div></section>
+<section class="dark" id="oferta"><div class="wrap wide"><h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na oferta que você quer.</p><div class="offers"><div class="of  rv"><span class="lbl">Opção de R$ 10</span><a class="art" data-checkout href="https://wa.me/5561998315895?text=Ol%C3%A1%21%20Quero%20comprar%20o%20plano%20de%20R%24%2010" rel="noopener"><img loading="lazy" src="img/oferta-10.jpg" width="1024" height="1536" alt="Oferta de R$ 10, pagamento único, de R$ 197: curso de anúncio, 4 bônus, videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir e certificado. Garantia de 7 dias."></a><a class="btn" data-checkout href="https://wa.me/5561998315895?text=Ol%C3%A1%21%20Quero%20comprar%20o%20plano%20de%20R%24%2010" rel="noopener">QUERO POR R$ 10</a></div><div class="of best rv"><span class="lbl">★ Opção de R$ 37</span><a class="art" data-checkout href="https://pay.monetizze.com.br/KFC479073" rel="noopener"><img loading="lazy" src="img/oferta-37.jpg" width="1024" height="1536" alt="Oferta de R$ 37, pagamento único, de R$ 197: videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir, 4 bônus e certificado. Garantia de 7 dias."></a><a class="btn" data-checkout href="https://pay.monetizze.com.br/KFC479073" rel="noopener">QUERO POR R$ 37</a></div></div><div class="seals"><span class="seal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Compra segura</span><span class="seal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Acesso imediato</span><span class="seal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Garantia de 7 dias</span></div><p class="warn">O valor investido em anúncio é pago direto ao Facebook/Instagram e não está incluso no preço do curso.</p></div></section>
 
-<p class="por">R$ 37</p>
-<p class="parc">Pagamento seguro pela Monetizze</p>
-<a  class="btn " href="https://pay.monetizze.com.br/KFC479073" data-checkout>QUERO MEU ACESSO AGORA</a><p class="cursotag">Curso <b>online</b></p>
-<div class="seals"><span class="seal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Compra segura Monetizze</span><span class="seal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Acesso imediato</span></div>
-<p class="warn">O valor investido em anúncio é pago direto ao Facebook/Instagram e não está incluso no preço do curso.</p>
-</div>
-</div></section>
 
 <section class="light"><div class="wrap"><div class="gar rv">
 <div class="sel"><b>7</b><span>DIAS</span></div>
@@ -277,7 +345,7 @@ body.hasck .wz{bottom:150px}
 <section class="final"><div class="wrap">
 <h2>Comece hoje o seu primeiro anúncio</h2>
 <p>Passo a passo simples, no seu ritmo, com 7 dias de garantia.</p>
-<a  class="btn black" href="https://pay.monetizze.com.br/KFC479073" data-checkout>QUERO MEU ACESSO AGORA</a><p class="cursotag">Curso <b>online</b></p>
+<a  class="btn black" href="#oferta" >QUERO MEU ACESSO AGORA</a><p class="cursotag">Curso <b>online</b></p>
 </div></section>
 
 <a class="wz" href="https://wa.me/5561998315895?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curso" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.700-.7 1.900-1.400.2-.7.2-1.200.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2z"/></svg></a>
