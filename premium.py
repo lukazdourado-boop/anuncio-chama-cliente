@@ -31,7 +31,7 @@ body.premium footer{background:#040a1c}
 body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .lead{text-align:center;max-width:560px;margin:-6px auto 28px}
 /* faixa de destaques */
-.strip{background:linear-gradient(90deg,#FFE39A,var(--gold),#FFB938);color:#1d1400;padding:16px 0!important}
+.strip{background:#FF6B00;color:#fff;padding:16px 0!important}
 .strip div.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .strip span{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;line-height:1.25}
 .strip .ic{width:22px;height:22px;flex:none}
@@ -52,17 +52,14 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .vs li:before{content:"✕";position:absolute;left:4px;color:#E5484D;font-weight:800}
 .vs>div+div li:before{content:"✓";color:#0A9E2C}
 /* bônus */
-.bonus{display:grid;gap:26px;margin-top:10px}
-.bn{display:grid;background:#fff;color:#1a1a1a;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px #0007;border:2px solid var(--c)}
-.bn .art{background:radial-gradient(circle at 50% 35%,#fff3,transparent 65%),var(--c);display:flex;align-items:center;justify-content:center;padding:18px}
-.bn .art svg{width:100%;max-width:300px;height:auto}
-.bn .tx{padding:22px 20px 24px}
-.bn .k{display:inline-block;background:var(--navy);color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.12em;border-radius:99px;padding:5px 14px;margin-bottom:12px}
-.bn h3{font-size:clamp(18px,4.8vw,22px);color:var(--navy);margin-bottom:8px}
-.light .bn p,.dark .bn p{color:#444}
-.bn .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.bn .mini span{background:#F1F4FB;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.25;color:var(--navy)}
-.bn .mini .ic{display:block;width:24px;height:24px;margin:0 auto 6px;color:var(--c)}
+.bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
+.bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
+.bn:last-child{border-bottom:0}
+.bn .art{flex:none;width:84px;height:72px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;padding:4px}
+.bn .art svg{width:100%;height:100%}
+.bn h3{font-size:14px;line-height:1.25;color:var(--navy)}
+.bn h3 em{font-style:normal;color:var(--c);display:block;font-size:11px;letter-spacing:.1em}
+.dark .bn p{color:#555;font-size:13.5px;line-height:1.35;margin-top:3px}
 /* alunos */
 .alunos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:24px}
 .alunos img{width:100%;border-radius:14px;border:3px solid var(--o);box-shadow:0 10px 30px #0b1b4522}
@@ -72,23 +69,29 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .conta h3{font-size:20px;margin:8px 0 10px}
 body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
 /* ofertas */
-.offers{display:grid;gap:34px;max-width:520px;margin:0 auto}
-.of{text-align:center}
-.of .lbl{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;border-radius:99px;padding:9px 22px;margin-bottom:14px;background:#fff;color:var(--navy)}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:860px;margin:0 auto;align-items:start}
+.of{text-align:center;min-width:0}
+.of .lbl{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(11px,3.2vw,15px);border-radius:99px;padding:7px 12px;margin-bottom:12px;background:#fff;color:var(--navy);white-space:nowrap}
 .of.best .lbl{background:linear-gradient(90deg,#FFE39A,var(--gold));color:#2a1c00}
-.of .art{display:block;border-radius:20px;overflow:hidden;border:3px solid #ffffff44;box-shadow:0 24px 60px #000a}
-.of.best .art{border-color:var(--gold);box-shadow:0 0 0 7px #f6c45333,0 24px 60px #000a}
+.of .art{display:block;border-radius:14px;overflow:hidden;border:2px solid #ffffff44;box-shadow:0 18px 40px #000a;cursor:zoom-in}
+.of.best .art{border-color:var(--gold);box-shadow:0 0 0 4px #f6c45333,0 18px 40px #000a}
 .of img{width:100%;height:auto}
-.of .btn{margin-top:20px}
-.dark .warn{color:#b9c3da!important}
+.of .btn{margin-top:14px;font-size:clamp(13px,3.6vw,18px);padding:16px 6px}
+/* início com as cores originais */
+body.premium .hero{background:#0A0A0A}
+body.premium .hero .tag{background:none;border:1px solid var(--o);color:var(--o)}
+body.premium .hero h1 .o{color:#FF6B00}
+body.premium .hero .video{border-color:#FF6B00;box-shadow:none}
+body.premium .hero .btn:not(.black):not(.ghost){background:#FF6B00;box-shadow:0 10px 30px rgba(255,107,0,.35)}
+body.premium .final .cursotag{color:#0A0A0A!important}
+/* sobre */
+body.premium .about img{width:280px;height:350px}
 @media(min-width:700px){
 .strip div.wrap{grid-template-columns:repeat(4,1fr)}
 .flow{grid-template-columns:repeat(4,1fr);gap:28px}
 .fl:not(:last-child):after{content:"→";left:auto;right:-24px;bottom:40%}
 .vs{grid-template-columns:1fr 1fr}
-.bn{grid-template-columns:42% 1fr;align-items:stretch}
-.bn:nth-child(even) .art{order:2}
-.offers{grid-template-columns:1fr 1fr;max-width:940px;align-items:start}
+.offers{gap:30px}
 }
 </style>
 """
@@ -182,30 +185,16 @@ def build(body, ic, cfg):
           '<li>Leva a pessoa direto para o WhatsApp</li><li>Sabe o que acompanhar e ajustar</li></ul></div></div>')
 
     bonus = (
-        ("#FF7A1A", ART_LIVRO, "Livro Atraia Mais Clientes sem Investir Nada",
-         "Ideias para divulgar seu serviço sem pagar anúncio. Bom para começar mesmo com o caixa apertado.",
-         (("book", "Leia no celular"), ("user", "Atraia pessoas"), ("money", "Sem investir"))),
-        ("#2F7BFF", ART_ORCAMENTO, "Orçamento Profissional",
-         "Apresente seu preço de forma clara e organizada, para passar confiança na hora de fechar.",
-         (("list", "Liste o serviço"), ("money", "Mostre o valor"), ("send", "Envie no Whats"))),
-        ("#7A3FF2", ART_SERVICOS, "Como Encontrar Serviços Pequenos e Lucrativos",
-         "Aqueles trabalhos rápidos que ajudam a preencher os dias parados da agenda.",
-         (("search", "Onde procurar"), ("clock", "Feitos rápido"), ("bars", "O que compensa"))),
-        ("#128C7E", ART_WHATS, "Como Automatizar o Atendimento de Clientes no WhatsApp + Vídeos de Obras Prontos que Viralizam",
-         "Responda mais rápido, mesmo quando estiver na obra, e tenha vídeos prontos para divulgar.",
-         (("msg", "Respostas automáticas"), ("play", "Vídeos prontos"), ("send", "Publique"))),
-        ("#D9327A", ART_IA, "Fazendo a IA Fazer Tudo Para Você",
-         "Use a Inteligência Artificial como ajudante nas tarefas de divulgação, pedindo em palavras simples.",
-         (("msg", "Você pede"), ("bolt", "A IA cria"), ("check", "Você usa"))),
+        ("#FF7A1A", ART_LIVRO, "Livro Atraia Mais Clientes sem Investir Nada", "Divulgue seu serviço sem pagar anúncio."),
+        ("#2F7BFF", ART_ORCAMENTO, "Orçamento Profissional", "Apresente seu preço com clareza e confiança."),
+        ("#7A3FF2", ART_SERVICOS, "Como Encontrar Serviços Pequenos e Lucrativos", "Trabalhos rápidos para os dias parados."),
+        ("#128C7E", ART_WHATS, "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
+        ("#D9327A", ART_IA, "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
     )
-    bonus_html = sec("dark", '<div class="center"><span class="tag">Além do curso</span></div>'
-        '<h2>+ 5 <span class="o">super bônus</span></h2><p class="lead">Cada um resolve uma parte do caminho: atrair, orçar, encontrar serviço, atender e ganhar tempo.</p>'
-        '<div class="bonus">' + "".join(
-            '<article class="bn rv" style="--c:%s"><div class="art">%s</div><div class="tx"><span class="k">BÔNUS %d</span>'
-            '<h3>%s</h3><p>%s</p><div class="mini">%s</div></div></article>'
-            % (c, art, n, t, d, "".join("<span>%s%s</span>" % (ic(i), x) for i, x in mini))
-            for n, (c, art, t, d, mini) in enumerate(bonus, 1)) + '</div>'
-        '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', True, "bonus")
+    bonus_html = sec("dark", '<h2>+ 5 <span class="o">super bônus</span></h2><div class="bonus">' + "".join(
+        '<div class="bn" style="--c:%s"><div class="art">%s</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
+        % (c, art, n, t, d) for n, (c, art, t, d) in enumerate(bonus, 1)) + '</div>'
+        '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', False, "bonus")
 
     prints = sorted(p for e in ("jpg", "jpeg", "png", "webp") for p in glob.glob(os.path.join(HERE, "depoimentos", "*." + e)))
     gal = ('<div class="alunos">' + "".join('<img loading="lazy" src="depoimentos/%s" alt="Avaliação de aluno">'
@@ -222,17 +211,17 @@ def build(body, ic, cfg):
 
     link10 = CHECKOUT_10 or "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Quero comprar o plano de R$ 10"))
     offers = "".join(
-        '<div class="of %s rv"><span class="lbl">%s</span><a class="art" data-checkout href="%s" rel="noopener">'
+        '<div class="of %s rv"><span class="lbl">%s</span><a class="art" href="img/%s" data-zoom>'
         '<img loading="lazy" src="img/%s" width="1024" height="1536" alt="%s"></a>'
         '<a class="btn" data-checkout href="%s" rel="noopener">%s</a></div>'
-        % (cls, lbl, href, img, alt, href, label) for cls, lbl, href, img, alt, label in (
+        % (cls, lbl, img, img, alt, href, label) for cls, lbl, href, img, alt, label in (
             ("", "Opção de R$ 10", link10, "oferta-10.jpg",
              "Oferta de R$ 10, pagamento único, de R$ 197: curso de anúncio, 4 bônus, videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir e certificado. Garantia de 7 dias.",
              "QUERO POR R$ 10"),
             ("best", "★ Opção de R$ 37", cfg["CHECKOUT"], "oferta-37.jpg",
              "Oferta de R$ 37, pagamento único, de R$ 197: videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir, 4 bônus e certificado. Garantia de 7 dias.",
              "QUERO POR R$ 37")))
-    offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na oferta que você quer.</p>'
+    offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na imagem para ampliar.</p>'
         '<div class="offers">' + offers + '</div>'
         '<div class="seals"><span class="seal">%sCompra segura</span><span class="seal">%sAcesso imediato</span><span class="seal">%sGarantia de 7 dias</span></div>'
         '<p class="warn">O valor investido em anúncio é pago direto ao Facebook/Instagram e não está incluso no preço do curso.</p>'
@@ -241,6 +230,21 @@ def build(body, ic, cfg):
     def swap(s, old, new):
         assert s.count(old) >= 1, "trecho não encontrado: " + old[:60]
         return s.replace(old, new, 1)
+
+    offer_sec += ("<script>document.querySelectorAll('[data-zoom]').forEach(function(a){a.addEventListener('click',function(e){"
+                  "var l=document.getElementById('lb');if(!l)return;e.preventDefault();l.querySelector('img').src=a.href;l.style.display='block'})})</script>")
+
+    # seção sobre (texto e foto novos)
+    a = body.index('<h2>Quem <span class="o">sou eu</span></h2>')
+    b = body.index('<div class="badge">', a)
+    body = (body[:a] + '<h2>Sobre <span class="o">o Lucas</span></h2>\n<div class="about rv">\n'
+            '<img loading="lazy" src="lucas.jpg" alt="Lucas segurando peças de gesso" width="280" height="350">\n<div>\n'
+            '<p>Em 2025, eu estava sem direção, procurando uma atividade que realmente valesse a pena. Foi quando conheci o gesso 3D e enxerguei uma boa oportunidade: os materiais tinham um preço acessível, então dava para começar com baixo custo.</p>'
+            '<p>Minha dúvida era outra: como conseguir clientes, se eu estava apenas começando? Como eu já tinha conhecimento em marketing digital e vendas pela internet, resolvi aplicar isso no meu novo negócio.</p>'
+            '<p>Para mim, deu muito certo. A divulgação passou a trazer pedidos de serviço com frequência e, em alguns momentos, a procura foi maior do que eu conseguia atender, e passei serviços para outros profissionais.</p>'
+            '<p><b>É isso que quero te mostrar neste guia rápido e prático.</b></p>'
+            '<p><small>Relato pessoal. Os resultados variam e não são garantidos.</small></p>\n' + body[b:])
+    body = body.replace('<section class="dark" style="padding:46px 0 56px">', '<section class="dark hero" style="padding:46px 0 56px">', 1)
 
     # troca a seção de valores
     a = body.index('<section class="dark" id="oferta">')
@@ -252,7 +256,7 @@ def build(body, ic, cfg):
     body = swap(body, '<section class="light">', strip + '<section class="light">')
     body = swap(body, "segue o passo a passo.</span></div>\n</div>", "segue o passo a passo.</span></div>\n</div>\n" + flow)
     body = swap(body, "Anúncio Que Chama Cliente</span> te ensina.</b></p>", "Anúncio Que Chama Cliente</span> te ensina.</b></p>" + vs)
-    a = body.index('<h2>Quem <span class="o">sou eu</span></h2>')
+    a = body.index('<h2>Sobre <span class="o">o Lucas</span></h2>')
     a = body.rindex("<section", 0, a)
     body = body[:a] + bonus_html + body[a:]
     return CSS + body
