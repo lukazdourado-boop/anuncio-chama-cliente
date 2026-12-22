@@ -55,9 +55,9 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
 .bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
 .bn:last-child{border-bottom:0}
-.bn .art{flex:none;width:52px;height:52px;border-radius:50%;background:#E11D1D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
+.bn .art{flex:none;width:52px;height:52px;border-radius:50%;background:#FF6B00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
 .bn h3{font-size:14px;line-height:1.25;color:var(--navy)}
-.bonus .bn h3 em{font-style:normal;color:#E11D1D;display:block;font-size:11px;letter-spacing:.1em}
+.bonus .bn h3 em{font-style:normal;color:#FF6B00;display:block;font-size:11px;letter-spacing:.1em}
 .dark .bn p{color:#555;font-size:13.5px;line-height:1.35;margin-top:3px}
 /* alunos */
 .alunos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:24px}
@@ -138,7 +138,7 @@ def build(body, ic, cfg):
         ("#128C7E", "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
         ("#D9327A", "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
     )
-    bonus_html = sec("dark", '<h2>+ 5 <span style="color:#FF2D2D">super bônus</span></h2><div class="bonus">' + "".join(
+    bonus_html = sec("dark", '<h2>+ 5 <span style="color:#FF6B00">super bônus</span></h2><div class="bonus">' + "".join(
         '<div class="bn" style="--c:%s"><div class="art" aria-hidden="true">➜</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
         % (c, n, t, d) for n, (c, t, d) in enumerate(bonus, 1)) + '</div>'
         '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', False, "bonus")
