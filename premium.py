@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Camada premium da página principal (visual + seções novas). Usada por build.py.
-Depoimentos de ALUNOS SEUS: salve os prints em depoimentos/ (jpg, png ou webp) e rode build.py."""
-import os, glob
+"""Camada premium da página principal (visual + seções novas). Usada por build.py."""
+import os
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,14 +34,6 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .strip div.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .strip span{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;line-height:1.25}
 .strip .ic{width:22px;height:22px;flex:none}
-/* caminho do cliente */
-.flow{display:grid;gap:30px;margin-top:30px}
-.fl{position:relative;background:#fff;border-radius:18px;padding:20px 14px;text-align:center;box-shadow:0 10px 30px #0b1b4517;border-top:4px solid var(--c)}
-.fl i{display:flex;width:58px;height:58px;margin:0 auto 10px;border-radius:16px;align-items:center;justify-content:center;background:var(--c);color:#fff}
-.fl .ic{width:30px;height:30px}
-.fl b{display:block;font-family:Montserrat,sans-serif;text-transform:uppercase;font-size:14px}
-.fl small{display:block;font-size:14px;color:#555;line-height:1.4;margin-top:4px}
-.fl:not(:last-child):after{content:"↓";position:absolute;left:0;right:0;bottom:-30px;font-size:22px;font-weight:700;color:var(--o)}
 /* antes x depois */
 .vs{display:grid;gap:16px;margin-top:30px;text-align:left}
 .vs>div{border-radius:18px;padding:20px;background:#fff;box-shadow:0 10px 30px #0b1b4514;border-top:5px solid #E5484D}
@@ -59,14 +50,6 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .bn h3{font-size:14px;line-height:1.25;color:var(--navy)}
 .bonus .bn h3 em{font-style:normal;color:#FF6B00;display:block;font-size:11px;letter-spacing:.1em}
 .dark .bn p{color:#555;font-size:13.5px;line-height:1.35;margin-top:3px}
-/* alunos */
-.alunos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:24px}
-.alunos img{width:100%;border-radius:14px;border:3px solid var(--o);box-shadow:0 10px 30px #0b1b4522}
-.conta{background:var(--navy);color:#fff;border-radius:24px;padding:28px 20px;text-align:center;border:2px solid var(--gold);box-shadow:0 20px 50px #0b1b4540}
-.light .conta p{color:#d9e0f5}
-.conta .stars{color:var(--gold);font-size:30px;letter-spacing:6px}
-.conta h3{font-size:20px;margin:8px 0 10px}
-body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
 /* ofertas */
 .offers{display:grid;gap:34px;max-width:520px;margin:0 auto}
 .of{text-align:center;min-width:0}
@@ -94,8 +77,6 @@ body.premium .final .cursotag{color:#0A0A0A!important}
 body.premium .about img{width:280px;height:350px}
 @media(min-width:700px){
 .strip div.wrap{grid-template-columns:repeat(4,1fr)}
-.flow{grid-template-columns:repeat(4,1fr);gap:28px}
-.fl:not(:last-child):after{content:"→";left:auto;right:-24px;bottom:40%}
 .vs{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -119,13 +100,6 @@ def build(body, ic, cfg):
         ("play", "Videoaulas passo a passo"), ("phone", "Assista pelo celular"),
         ("bolt", "Acesso imediato"), ("shield", "Garantia de 7 dias"))), True)
 
-    flow = ('<p class="how2">O caminho do cliente, desenhado</p><div class="flow">' + "".join(
-        '<div class="fl rv" style="--c:%s"><i>%s</i><b>%s</b><small>%s</small></div>' % (c, ic(i), t, d) for c, i, t, d in (
-            ("#2F7BFF", "send", "1. Você anuncia", "Seu serviço aparece no Instagram e no Facebook"),
-            ("#C13584", "user", "2. A pessoa vê", "Gente da região que você escolheu"),
-            ("#12A84A", "msg", "3. Chama no Whats", "Quem se interessa manda mensagem"),
-            ("#FF7A1A", "money", "4. Você orça", "Apresenta o preço e negocia o serviço"))) + '</div>')
-
     vs = ('<div class="vs rv"><div><h3>Sem um método</h3><ul><li>Espera a indicação aparecer</li>'
           '<li>Impulsiona no escuro</li><li>Não sabe para quem o anúncio aparece</li><li>Gasta sem saber o que olhar</li></ul></div>'
           '<div><h3>Com o passo a passo</h3><ul><li>Você mesmo cria o anúncio</li><li>Escolhe a região e o valor por dia</li>'
@@ -135,26 +109,13 @@ def build(body, ic, cfg):
         ("#FF7A1A", "Livro Atraia Mais Clientes sem Investir Nada", "Divulgue seu serviço sem pagar anúncio."),
         ("#2F7BFF", "Orçamento Profissional", "Apresente seu preço com clareza e confiança."),
         ("#7A3FF2", "Como Encontrar Serviços Pequenos e Lucrativos", "Trabalhos rápidos para os dias parados."),
-        ("#128C7E", "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
-        ("#D9327A", "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
+        ("#128C7E", "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos para Divulgar", "Responda mais rápido e tenha o que postar."),
+        ("#D9327A", "Como Usar a IA para Ajudar Você", "A Inteligência Artificial como apoio na divulgação."),
     )
     bonus_html = sec("dark", '<h2>+ 5 <span style="color:#FF6B00">super bônus</span></h2><div class="bonus">' + "".join(
         '<div class="bn" style="--c:%s"><div class="art" aria-hidden="true">➜</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
         % (c, n, t, d) for n, (c, t, d) in enumerate(bonus, 1)) + '</div>'
         '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', False, "bonus")
-
-    prints = sorted(p for e in ("jpg", "jpeg", "png", "webp") for p in glob.glob(os.path.join(HERE, "depoimentos", "*." + e)))
-    gal = ('<div class="alunos">' + "".join('<img loading="lazy" src="depoimentos/%s" alt="Avaliação de aluno">'
-           % quote(os.path.basename(p)) for p in prints) + '</div>') if prints else ""
-    zap = "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Fiz o curso, apliquei e quero contar como foi: "))
-    alunos = sec("light", '<h2>Já comprou o curso <span class="o">e aplicou?</span></h2>' + gal +
-        '<div class="conta rv"><div class="stars">★★★★★</div><h3>Conte o que aconteceu</h3>'
-        '<p>Sua experiência ajuda outro profissional a decidir. Pode ser simples, do seu jeito.</p><div class="how">'
-        '<div><span class="n">1</span><span>O que você aplicou do curso</span></div>'
-        '<div><span class="n">2</span><span>O que mudou (mensagens, orçamentos, serviços)</span></div>'
-        '<div><span class="n">3</span><span>Se quiser, mande um print</span></div></div>'
-        '<a class="btn" target="_blank" rel="noopener" href="%s">ENVIAR MEU DEPOIMENTO</a>'
-        '<p class="sub">Só publicamos com a sua autorização.</p></div>' % zap, True)
 
     link10 = CHECKOUT_10 or "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Quero comprar o plano de R$ 10"))
     l10 = ["<b>Curso:</b> Aprenda a criar seu próprio anúncio para atrair mais clientes",
@@ -172,9 +133,9 @@ def build(body, ic, cfg):
         % (cls, lbl, href, img, h, alt, "".join("<li><span>%s</span></li>" % i for i in items), href, label)
         for cls, lbl, href, img, h, alt, items, label in (
             ("", "Opção de R$ 10", link10, "topo-10.jpg", 450,
-             "Aprenda a atrair mais clientes: de R$ 197 por R$ 10, pagamento único", l10, "QUERO POR R$ 10"),
+             "Aprenda a atrair mais clientes: por R$ 10, pagamento único", l10, "QUERO POR R$ 10"),
             ("best", "★ Opção de R$ 37", cfg["CHECKOUT"], "topo-37.jpg", 556,
-             "Curso que te ensina a conseguir clientes na internet: de R$ 197 por R$ 37, pagamento único", l37, "QUERO POR R$ 37")))
+             "Curso que te ensina a conseguir clientes na internet: por R$ 37, pagamento único", l37, "QUERO POR R$ 37")))
     offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na oferta que você quer.</p>'
         '<div class="offers">' + offers + '</div>'
         '<div class="seals"><span class="seal">%sCompra segura</span><span class="seal">%sAcesso imediato</span><span class="seal">%sGarantia de 7 dias</span></div>'
@@ -201,12 +162,11 @@ def build(body, ic, cfg):
     # troca a seção de valores
     a = body.index('<section class="dark" id="oferta">')
     b = body.index("</section>", a) + len("</section>")
-    body = body[:a] + alunos + offer_sec + body[b:]
+    body = body[:a] + offer_sec + body[b:]
     # botões de compra levam às ofertas (há 2 preços para escolher)
     body = body.replace('href="@@CHECKOUT@@" data-checkout', 'href="#oferta" ')
     # acréscimos (nada do texto original é removido)
     body = swap(body, '<section class="light">', strip + '<section class="light">')
-    body = swap(body, "segue o passo a passo.</span></div>\n</div>", "segue o passo a passo.</span></div>\n</div>\n" + flow)
     body = swap(body, "Anúncio Que Chama Cliente</span> te ensina.</b></p>", "Anúncio Que Chama Cliente</span> te ensina.</b></p>" + vs)
     a = body.index('<h2>Sobre <span class="o">o Lucas</span></h2>')
     a = body.rindex("<section", 0, a)
