@@ -55,8 +55,7 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
 .bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
 .bn:last-child{border-bottom:0}
-.bn .art{flex:none;width:84px;height:72px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;padding:4px}
-.bn .art svg{width:100%;height:100%}
+.bn .art{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
 .bn h3{font-size:14px;line-height:1.25;color:var(--navy)}
 .bn h3 em{font-style:normal;color:var(--c);display:block;font-size:11px;letter-spacing:.1em}
 .dark .bn p{color:#555;font-size:13.5px;line-height:1.35;margin-top:3px}
@@ -75,7 +74,13 @@ body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
 .of.best .lbl{background:linear-gradient(90deg,#FFE39A,var(--gold));color:#2a1c00}
 .of .art{display:block;border-radius:14px;overflow:hidden;border:2px solid #ffffff44;box-shadow:0 18px 40px #000a}
 .of.best .art{border-color:var(--gold);box-shadow:0 0 0 4px #f6c45333,0 18px 40px #000a}
+.of .art{background:#fff;text-decoration:none}
 .of img{width:100%;height:auto}
+.of ul{list-style:none;text-align:left;padding:4px 14px 10px}
+.of li{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e3e7f0;color:#06102A;font-size:19px;font-weight:600;line-height:1.35}
+.of li:last-child{border-bottom:0}
+.of li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:#0A9E2C;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.of li b{font-weight:800;color:#0B3FA8}
 .of .btn{margin-top:14px;font-size:clamp(13px,3.6vw,18px);padding:16px 6px}
 /* início com as cores originais */
 body.premium .hero{background:#0A0A0A}
@@ -94,64 +99,6 @@ body.premium .about img{width:280px;height:350px}
 }
 </style>
 """
-
-
-def _svg(inner):
-    return ('<svg viewBox="0 0 300 220" role="img" aria-hidden="true" font-family="Montserrat,Arial,sans-serif" '
-            'font-weight="800" text-anchor="middle">%s</svg>') % inner
-
-
-def _r(x, y, w, h, fill, rx=8, extra=""):
-    return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" %s/>' % (x, y, w, h, rx, fill, extra)
-
-
-def _t(x, y, txt, size=16, fill="#06102A"):
-    return '<text x="%s" y="%s" font-size="%s" fill="%s">%s</text>' % (x, y, size, fill, txt)
-
-
-ART_LIVRO = _svg(
-    _r(92, 22, 130, 182, "#00000040") + _r(80, 12, 130, 182, "#06102A") + _r(80, 12, 14, 182, "#F6C453", 4)
-    + _t(152, 52, "ATRAIA", 19, "#fff") + _t(152, 77, "MAIS", 19, "#fff") + _t(152, 102, "CLIENTES", 17, "#F6C453")
-    + _r(108, 118, 88, 30, "#12C43A", 15) + _t(152, 138, "R$ 0", 16, "#fff") + _t(152, 172, "SEM INVESTIR NADA", 9, "#fff")
-    + '<circle cx="236" cy="156" r="28" fill="#fff"/>' + _t(236, 167, "★", 32, "#FF7A1A"))
-
-ART_ORCAMENTO = _svg(
-    _r(72, 18, 150, 196, "#00000035") + _r(62, 8, 150, 196, "#fff") + _r(62, 8, 150, 38, "#06102A")
-    + _t(137, 33, "ORÇAMENTO", 15, "#F6C453")
-    + "".join(_r(76, y, 76, 8, "#cfd6e8", 4) + _r(166, y, 32, 8, "#9aa7c7", 4) for y in (62, 84, 106, 128))
-    + _r(76, 150, 122, 32, "#12C43A") + _t(137, 171, "TOTAL  R$ ✓", 14, "#fff")
-    + '<circle cx="224" cy="164" r="32" fill="#F6C453"/>' + _t(224, 176, "✓", 34))
-
-ART_SERVICOS = _svg(
-    _r(30, 20, 240, 180, "#fff", 16)
-    + '<path d="M30 80H270M30 140H270M100 20V200M190 20V200" stroke="#dbe2f2" stroke-width="8"/>'
-    + "".join('<path d="M%d %dc-14-17-20-25-20-34a20 20 0 0 1 40 0c0 9-6 17-20 34z" fill="%s"/>' % (x, y, c) % ()
-              if False else
-              '<path d="M%d %dc-14-17-20-25-20-34a20 20 0 0 1 40 0c0 9-6 17-20 34z" fill="%s"/>' % (x, y, c)
-              + _t(x, y - 29, "$", 17, "#fff")
-              for x, y, c in ((75, 112, "#FF7A1A"), (222, 96, "#12C43A"), (182, 178, "#2F7BFF")))
-    + '<circle cx="128" cy="130" r="36" fill="#ffffffaa" stroke="#06102A" stroke-width="9"/>'
-    + '<path d="M154 157l28 28" stroke="#06102A" stroke-width="13" stroke-linecap="round"/>')
-
-ART_WHATS = _svg(
-    _r(86, 6, 128, 208, "#06102A", 22) + _r(94, 24, 112, 172, "#ECE5DD", 6)
-    + _r(94, 24, 112, 28, "#128C7E", 6) + _t(150, 43, "WhatsApp", 12, "#fff")
-    + _r(100, 62, 76, 28, "#fff") + _t(138, 80, "Quanto fica?", 10)
-    + _r(120, 98, 80, 40, "#DCF8C6") + _t(160, 114, "Olá! Me diga", 10) + _t(160, 128, "o seu bairro 👍", 10)
-    + _r(100, 146, 92, 42, "#fff") + _r(106, 152, 80, 30, "#06102A", 5) + _t(146, 172, "▶ Vídeo da obra", 9, "#fff")
-    + '<circle cx="58" cy="70" r="28" fill="#fff"/>' + _t(58, 81, "⚡", 30, "#FF7A1A")
-    + '<circle cx="244" cy="150" r="30" fill="#F6C453"/>' + _t(246, 161, "▶", 28))
-
-ART_IA = _svg(
-    '<path d="M150 46V22" stroke="#fff" stroke-width="7"/><circle cx="150" cy="18" r="11" fill="#F6C453"/>'
-    + _r(84, 44, 132, 104, "#fff", 38) + _r(100, 68, 100, 54, "#06102A", 24)
-    + '<circle cx="128" cy="92" r="10" fill="#38E1FF"/><circle cx="172" cy="92" r="10" fill="#38E1FF"/>'
-    + '<path d="M132 108q18 10 36 0" stroke="#38E1FF" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + _r(108, 154, 84, 52, "#fff", 18) + _t(150, 189, "IA", 25, "#FF7A1A")
-    + _r(14, 58, 58, 34, "#F6C453", 10) + _t(43, 80, "Texto", 12)
-    + _r(228, 58, 60, 34, "#12C43A", 10) + _t(258, 80, "Imagem", 12, "#fff")
-    + _r(14, 134, 62, 34, "#2F7BFF", 10) + _t(45, 156, "Anúncio", 12, "#fff")
-    + _r(226, 134, 62, 34, "#FF7A1A", 10) + _t(257, 156, "Resposta", 11, "#fff"))
 
 
 def build(body, ic, cfg):
@@ -184,15 +131,15 @@ def build(body, ic, cfg):
           '<li>Leva a pessoa direto para o WhatsApp</li><li>Sabe o que acompanhar e ajustar</li></ul></div></div>')
 
     bonus = (
-        ("#FF7A1A", ART_LIVRO, "Livro Atraia Mais Clientes sem Investir Nada", "Divulgue seu serviço sem pagar anúncio."),
-        ("#2F7BFF", ART_ORCAMENTO, "Orçamento Profissional", "Apresente seu preço com clareza e confiança."),
-        ("#7A3FF2", ART_SERVICOS, "Como Encontrar Serviços Pequenos e Lucrativos", "Trabalhos rápidos para os dias parados."),
-        ("#128C7E", ART_WHATS, "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
-        ("#D9327A", ART_IA, "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
+        ("#FF7A1A", "Livro Atraia Mais Clientes sem Investir Nada", "Divulgue seu serviço sem pagar anúncio."),
+        ("#2F7BFF", "Orçamento Profissional", "Apresente seu preço com clareza e confiança."),
+        ("#7A3FF2", "Como Encontrar Serviços Pequenos e Lucrativos", "Trabalhos rápidos para os dias parados."),
+        ("#128C7E", "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
+        ("#D9327A", "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
     )
     bonus_html = sec("dark", '<h2>+ 5 <span class="o">super bônus</span></h2><div class="bonus">' + "".join(
-        '<div class="bn" style="--c:%s"><div class="art">%s</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
-        % (c, art, n, t, d) for n, (c, art, t, d) in enumerate(bonus, 1)) + '</div>'
+        '<div class="bn" style="--c:%s"><div class="art" aria-hidden="true">➜</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
+        % (c, n, t, d) for n, (c, t, d) in enumerate(bonus, 1)) + '</div>'
         '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', False, "bonus")
 
     prints = sorted(p for e in ("jpg", "jpeg", "png", "webp") for p in glob.glob(os.path.join(HERE, "depoimentos", "*." + e)))
@@ -209,17 +156,24 @@ def build(body, ic, cfg):
         '<p class="sub">Só publicamos com a sua autorização.</p></div>' % zap, True)
 
     link10 = CHECKOUT_10 or "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Quero comprar o plano de R$ 10"))
+    l10 = ["<b>Curso:</b> Aprenda a criar seu próprio anúncio para atrair mais clientes",
+           "<b>Bônus:</b> Seu Primeiro Cliente Sem Investir Nada", "<b>Bônus:</b> Apareça no Google",
+           "<b>Bônus:</b> Como Encontrar Serviços Rápidos e Lucrativos",
+           "<b>Bônus:</b> Orçamento Profissional com Inteligência Artificial (completo)"]
+    l37 = ["<b>Curso</b> em videoaulas", "<b>PDF:</b> Como Atrair Mais Clientes com Tráfego Pago nas Redes Sociais",
+           "<b>Site profissional</b> para o seu negócio, de um jeito fácil e simples com IA",
+           "<b>Google Meu Negócio</b> para aparecer no Google", "<b>Técnicas de vendas</b> no WhatsApp",
+           "<b>Curso:</b> Como Atrair Mais Clientes no Facebook e Instagram sem Investir"] + l10[1:] + ["<b>Certificado</b> de Conclusão"]
     offers = "".join(
         '<div class="of %s rv"><span class="lbl">%s</span><a class="art" data-checkout href="%s" rel="noopener">'
-        '<img loading="lazy" src="img/%s" width="1024" height="%d" alt="%s"></a>'
+        '<img loading="lazy" src="img/%s" width="1024" height="%d" alt="%s"><ul>%s</ul></a>'
         '<a class="btn" data-checkout href="%s" rel="noopener">%s</a></div>'
-        % (cls, lbl, href, img, 988 if cls == "" else 1536, alt, href, label) for cls, lbl, href, img, alt, label in (
-            ("", "Opção de R$ 10", link10, "oferta-10-basico.jpg",
-             "Oferta de R$ 10, pagamento único, de R$ 197: curso para criar seu anúncio e 4 bônus. Garantia de 7 dias.",
-             "QUERO POR R$ 10"),
-            ("best", "★ Opção de R$ 37", cfg["CHECKOUT"], "oferta-37.jpg",
-             "Oferta de R$ 37, pagamento único, de R$ 197: videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir, 4 bônus e certificado. Garantia de 7 dias.",
-             "QUERO POR R$ 37")))
+        % (cls, lbl, href, img, h, alt, "".join("<li><span>%s</span></li>" % i for i in items), href, label)
+        for cls, lbl, href, img, h, alt, items, label in (
+            ("", "Opção de R$ 10", link10, "topo-10.jpg", 450,
+             "Aprenda a atrair mais clientes: de R$ 197 por R$ 10, pagamento único", l10, "QUERO POR R$ 10"),
+            ("best", "★ Opção de R$ 37", cfg["CHECKOUT"], "topo-37.jpg", 556,
+             "Curso que te ensina a conseguir clientes na internet: de R$ 197 por R$ 37, pagamento único", l37, "QUERO POR R$ 37")))
     offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na oferta que você quer.</p>'
         '<div class="offers">' + offers + '</div>'
         '<div class="seals"><span class="seal">%sCompra segura</span><span class="seal">%sAcesso imediato</span><span class="seal">%sGarantia de 7 dias</span></div>'
