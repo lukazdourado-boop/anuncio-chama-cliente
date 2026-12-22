@@ -55,9 +55,9 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
 .bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
 .bn:last-child{border-bottom:0}
-.bn .art{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
+.bn .art{flex:none;width:52px;height:52px;border-radius:50%;background:#E11D1D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
 .bn h3{font-size:14px;line-height:1.25;color:var(--navy)}
-.bn h3 em{font-style:normal;color:var(--c);display:block;font-size:11px;letter-spacing:.1em}
+.bonus .bn h3 em{font-style:normal;color:#E11D1D;display:block;font-size:11px;letter-spacing:.1em}
 .dark .bn p{color:#555;font-size:13.5px;line-height:1.35;margin-top:3px}
 /* alunos */
 .alunos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:24px}
@@ -79,6 +79,7 @@ body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
 .of ul{list-style:none;text-align:left;padding:4px 14px 10px}
 .of li{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e3e7f0;color:#06102A;font-size:19px;font-weight:600;line-height:1.35}
 .of li:last-child{border-bottom:0}
+.of li u{text-decoration:underline;text-decoration-color:#E11D1D;text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .of li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:#0A9E2C;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .of li b{font-weight:800;color:#0B3FA8}
 .of .btn{margin-top:14px;font-size:clamp(13px,3.6vw,18px);padding:16px 6px}
@@ -137,7 +138,7 @@ def build(body, ic, cfg):
         ("#128C7E", "Como Automatizar o Atendimento no WhatsApp + Vídeos de Obras Prontos que Viralizam", "Responda mais rápido e tenha o que postar."),
         ("#D9327A", "Fazendo a IA Fazer Tudo Para Você", "A Inteligência Artificial ajudando na divulgação."),
     )
-    bonus_html = sec("dark", '<h2>+ 5 <span class="o">super bônus</span></h2><div class="bonus">' + "".join(
+    bonus_html = sec("dark", '<h2>+ 5 <span style="color:#FF2D2D">super bônus</span></h2><div class="bonus">' + "".join(
         '<div class="bn" style="--c:%s"><div class="art" aria-hidden="true">➜</div><div><h3><em>BÔNUS %d</em>%s</h3><p>%s</p></div></div>'
         % (c, n, t, d) for n, (c, t, d) in enumerate(bonus, 1)) + '</div>'
         '<p class="note">Bônus do Plano Completo.</p><a class="btn" href="#oferta">QUERO O CURSO + BÔNUS</a>', False, "bonus")
@@ -157,11 +158,11 @@ def build(body, ic, cfg):
 
     link10 = CHECKOUT_10 or "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Quero comprar o plano de R$ 10"))
     l10 = ["<b>Curso:</b> Aprenda a criar seu próprio anúncio para atrair mais clientes",
-           "<b>Bônus:</b> Seu Primeiro Cliente Sem Investir Nada", "<b>Bônus:</b> Apareça no Google",
-           "<b>Bônus:</b> Como Encontrar Serviços Rápidos e Lucrativos",
+           "<b>Bônus:</b> <u>Seu Primeiro Cliente Sem Investir Nada</u>", "<b>Bônus:</b> Apareça no Google",
+           "<b>Bônus:</b> <u>Como Encontrar Serviços Rápidos e Lucrativos</u>",
            "<b>Bônus:</b> Orçamento Profissional com Inteligência Artificial (completo)"]
     l37 = ["<b>Curso</b> em videoaulas", "<b>PDF:</b> Como Atrair Mais Clientes com Tráfego Pago nas Redes Sociais",
-           "<b>Site profissional</b> para o seu negócio, de um jeito fácil e simples com IA",
+           "<u><b>Site profissional</b></u> para o seu negócio, de um jeito fácil e simples com IA",
            "<b>Google Meu Negócio</b> para aparecer no Google", "<b>Técnicas de vendas</b> no WhatsApp",
            "<b>Curso:</b> Como Atrair Mais Clientes no Facebook e Instagram sem Investir"] + l10[1:] + ["<b>Certificado</b> de Conclusão"]
     offers = "".join(
