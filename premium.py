@@ -69,11 +69,11 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .conta h3{font-size:20px;margin:8px 0 10px}
 body.premium .conta .how div{background:#12265a;color:#fff;box-shadow:none}
 /* ofertas */
-.offers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:860px;margin:0 auto;align-items:start}
+.offers{display:grid;gap:34px;max-width:520px;margin:0 auto}
 .of{text-align:center;min-width:0}
 .of .lbl{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(11px,3.2vw,15px);border-radius:99px;padding:7px 12px;margin-bottom:12px;background:#fff;color:var(--navy);white-space:nowrap}
 .of.best .lbl{background:linear-gradient(90deg,#FFE39A,var(--gold));color:#2a1c00}
-.of .art{display:block;border-radius:14px;overflow:hidden;border:2px solid #ffffff44;box-shadow:0 18px 40px #000a;cursor:zoom-in}
+.of .art{display:block;border-radius:14px;overflow:hidden;border:2px solid #ffffff44;box-shadow:0 18px 40px #000a}
 .of.best .art{border-color:var(--gold);box-shadow:0 0 0 4px #f6c45333,0 18px 40px #000a}
 .of img{width:100%;height:auto}
 .of .btn{margin-top:14px;font-size:clamp(13px,3.6vw,18px);padding:16px 6px}
@@ -91,7 +91,6 @@ body.premium .about img{width:280px;height:350px}
 .flow{grid-template-columns:repeat(4,1fr);gap:28px}
 .fl:not(:last-child):after{content:"→";left:auto;right:-24px;bottom:40%}
 .vs{grid-template-columns:1fr 1fr}
-.offers{gap:30px}
 }
 </style>
 """
@@ -211,17 +210,17 @@ def build(body, ic, cfg):
 
     link10 = CHECKOUT_10 or "https://wa.me/%s?text=%s" % (cfg["WHATS"], quote("Olá! Quero comprar o plano de R$ 10"))
     offers = "".join(
-        '<div class="of %s rv"><span class="lbl">%s</span><a class="art" href="img/%s" data-zoom>'
-        '<img loading="lazy" src="img/%s" width="1024" height="1536" alt="%s"></a>'
+        '<div class="of %s rv"><span class="lbl">%s</span><a class="art" data-checkout href="%s" rel="noopener">'
+        '<img loading="lazy" src="img/%s" width="1024" height="%d" alt="%s"></a>'
         '<a class="btn" data-checkout href="%s" rel="noopener">%s</a></div>'
-        % (cls, lbl, img, img, alt, href, label) for cls, lbl, href, img, alt, label in (
-            ("", "Opção de R$ 10", link10, "oferta-10.jpg",
-             "Oferta de R$ 10, pagamento único, de R$ 197: curso de anúncio, 4 bônus, videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir e certificado. Garantia de 7 dias.",
+        % (cls, lbl, href, img, 988 if cls == "" else 1536, alt, href, label) for cls, lbl, href, img, alt, label in (
+            ("", "Opção de R$ 10", link10, "oferta-10-basico.jpg",
+             "Oferta de R$ 10, pagamento único, de R$ 197: curso para criar seu anúncio e 4 bônus. Garantia de 7 dias.",
              "QUERO POR R$ 10"),
             ("best", "★ Opção de R$ 37", cfg["CHECKOUT"], "oferta-37.jpg",
              "Oferta de R$ 37, pagamento único, de R$ 197: videoaulas, PDF, site com IA, Google Meu Negócio, vendas no WhatsApp, curso sem investir, 4 bônus e certificado. Garantia de 7 dias.",
              "QUERO POR R$ 37")))
-    offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na imagem para ampliar.</p>'
+    offer_sec = sec("dark", '<h2>Escolha a sua <span class="o">oferta</span></h2><p class="lead">Pagamento único. Toque na oferta que você quer.</p>'
         '<div class="offers">' + offers + '</div>'
         '<div class="seals"><span class="seal">%sCompra segura</span><span class="seal">%sAcesso imediato</span><span class="seal">%sGarantia de 7 dias</span></div>'
         '<p class="warn">O valor investido em anúncio é pago direto ao Facebook/Instagram e não está incluso no preço do curso.</p>'
@@ -231,8 +230,6 @@ def build(body, ic, cfg):
         assert s.count(old) >= 1, "trecho não encontrado: " + old[:60]
         return s.replace(old, new, 1)
 
-    offer_sec += ("<script>document.querySelectorAll('[data-zoom]').forEach(function(a){a.addEventListener('click',function(e){"
-                  "var l=document.getElementById('lb');if(!l)return;e.preventDefault();l.querySelector('img').src=a.href;l.style.display='block'})})</script>")
 
     # seção sobre (texto e foto novos)
     a = body.index('<h2>Quem <span class="o">sou eu</span></h2>')
