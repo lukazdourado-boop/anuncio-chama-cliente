@@ -203,6 +203,16 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .vs ul{list-style:none}.vs li{padding:8px 0 8px 30px;position:relative;font-size:15px;color:#333;border-bottom:1px solid #eef0f6}
 .vs li:before{content:"✕";position:absolute;left:4px;color:#E5484D;font-weight:800}
 .vs>div+div li:before{content:"✓";color:#0A9E2C}
+/* para quem é */
+.kicker{text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 22px}
+.pro{display:flex;flex-direction:column;min-width:0;margin:0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#12265a,#0b1838);border:1px solid #f6c45366;box-shadow:0 16px 36px #0008}
+.pro:first-child{grid-column:1/-1}
+.pro figcaption{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 8px;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(11.5px,3.3vw,15px);line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:#FFE39A}
+.pro:first-child figcaption{font-size:clamp(14px,4.2vw,18px)}
+.pro img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pro:first-child img{aspect-ratio:16/10;object-position:50% 40%}
+.pros-fim{text-align:center;margin-bottom:18px;font-weight:600}
 /* bônus */
 .bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
 .bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
@@ -286,8 +296,13 @@ body.premium .about img{width:280px;height:350px}
 </div></section>
 
 <section class="dark"><div class="wrap">
-<h2>Para quem <span class="o">é</span></h2>
-<div class="grid"><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><h3>Gesseiros</h3></div><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>Pintores</h3></div><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><h3>Eletricistas</h3></div><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><h3>Pedreiros e Drywall</h3></div><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><h3>Outros prestadores de serviço</h3></div><div class="card rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><h3>Pequenos comércios do bairro</h3></div></div>
+<p class="kicker">Para quem é</p>
+<h2>Para você que trabalha em uma dessas profissões e <span class="o">precisa de mais clientes</span></h2>
+<div class="pros">
+<figure class="pro rv"><figcaption>Gesseiros e Drywall</figcaption><img loading="lazy" src="img/quem-gesso.jpg" width="645" height="430" alt="Gesseiro instalando placa de drywall no teto"></figure><figure class="pro rv"><figcaption>Pintores</figcaption><img loading="lazy" src="img/quem-pintor.jpg" width="678" height="452" alt="Pintor passando rolo em uma parede"></figure><figure class="pro rv"><figcaption>Eletricistas</figcaption><img loading="lazy" src="img/quem-eletricista.jpg" width="678" height="452" alt="Eletricista trabalhando em um quadro de energia"></figure><figure class="pro rv"><figcaption>Comércios de bairro</figcaption><img loading="lazy" src="img/quem-comercio.jpg" width="576" height="384" alt="Donos de um pequeno comércio atrás do balcão"></figure><figure class="pro rv"><figcaption>Pedreiros e outros serviços</figcaption><img loading="lazy" src="img/quem-outros.jpg" width="450" height="300" alt="Grupo de profissionais de várias áreas"></figure>
+</div>
+<p class="pros-fim">Se o seu serviço está aqui, este curso foi feito para você.</p>
+<a class="btn" href="#oferta">QUERO MAIS CLIENTES</a>
 </div></section>
 
 <section class="light"><div class="wrap">

@@ -42,6 +42,16 @@ body.premium .final{background:linear-gradient(135deg,#FF8A1F,#E85D00)}
 .vs ul{list-style:none}.vs li{padding:8px 0 8px 30px;position:relative;font-size:15px;color:#333;border-bottom:1px solid #eef0f6}
 .vs li:before{content:"✕";position:absolute;left:4px;color:#E5484D;font-weight:800}
 .vs>div+div li:before{content:"✓";color:#0A9E2C}
+/* para quem é */
+.kicker{text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 22px}
+.pro{display:flex;flex-direction:column;min-width:0;margin:0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#12265a,#0b1838);border:1px solid #f6c45366;box-shadow:0 16px 36px #0008}
+.pro:first-child{grid-column:1/-1}
+.pro figcaption{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 8px;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(11.5px,3.3vw,15px);line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:#FFE39A}
+.pro:first-child figcaption{font-size:clamp(14px,4.2vw,18px)}
+.pro img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pro:first-child img{aspect-ratio:16/10;object-position:50% 40%}
+.pros-fim{text-align:center;margin-bottom:18px;font-weight:600}
 /* bônus */
 .bonus{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 20px 45px #0007;border:2px solid var(--gold)}
 .bn{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8ebf3}
