@@ -4,8 +4,8 @@ import os
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# >>> Link de pagamento do plano de R$10. Enquanto vazio, o botão abre o WhatsApp.
-CHECKOUT_10 = ""
+# >>> Link de pagamento do plano de R$10 (Monetizze).
+CHECKOUT_10 = "https://pay.monetizze.com.br/KPY481870"
 
 CSS = r"""
 <style>
